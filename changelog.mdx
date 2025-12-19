@@ -1,0 +1,141 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Paperguide-pay with details on new features and fixes.
+---
+
+## Overview
+
+Stay updated with the latest releases of Paperguide-pay. You receive new features, performance improvements, and bug fixes regularly. Review changes below and follow upgrade instructions to keep your integration current.
+
+<Columns cols={3}>
+  <Card title="Latest: v1.2.0" icon="zap" href="#v120">
+    Enhanced webhook reliability and new payout APIs.
+  </Card>
+  <Card title="v1.1.0" icon="trending-up" href="#v110">
+    Improved dashboard analytics and error handling.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release with core payment processing.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for instant payouts via the new `{payouts}` API endpoint at `https://api.example.com/v1/payouts`.
+- Introduced webhook retry mechanism with exponential backoff for failed deliveries.
+
+## Improvements
+
+- Dashboard now loads `<2s` even with >1000 transactions.
+- Reduced API latency by 30% through optimized caching.
+
+## Bug Fixes
+
+- Fixed intermittent 500 errors on high-volume charge creation.
+- Resolved token expiration issues in long-running sessions.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New analytics dashboard with real-time transaction graphs.
+- Support for multi-currency payouts in `{EUR}`, `{GBP}`, and `{USD}`.
+
+## Bug Fixes
+
+- Corrected webhook signature validation for edge cases.
+- Fixed refund processing delays exceeding `24h`.
+
+## Deprecations
+
+- Legacy `{v0}` endpoints deprecated; migrate to `{v1}` by 2024-12-01.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core payment processing with PCI-compliant tokenization.
+- Secure webhook endpoints for real-time notifications.
+
+## Breaking Changes
+
+- Updated authentication to require `{API_KEY}` header instead of query param.
+
+## Initial Setup
+
+- First stable release with full TypeScript SDK support.
+
+</Update>
+
+## Upgrading Paperguide-pay
+
+<Callout kind="info">
+  Always test upgrades in staging before production. Backup your webhook configurations.
+</Callout>
+
+Follow these steps to upgrade smoothly:
+
+<Steps>
+  <Step title="Review Changes" icon="book-open">
+
+    Check the deprecation notices above. Update any calls to legacy endpoints.
+
+  </Step>
+  <Step title="Update SDK" icon="download">
+
+    Install the latest version using your package manager.
+
+````mdx
+<CodeGroup tabs="npm,yarn">
+````bash
+npm install paperguide-pay@latest
+````
+````bash
+yarn add paperguide-pay@latest
+````
+````
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+
+    Update your API calls to use the new `{Authorization}` header.
+
+````javascript
+// Old (deprecated)
+fetch('https://api.example.com/v0/charges', {
+  headers: { 'X-API-Key': 'YOUR_API_KEY' }
+});
+
+// New
+fetch('https://api.example.com/v1/charges', {
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+});
+````
+
+  </Step>
+  <Step title="Test Webhooks" icon="zap">
+
+    Verify webhook signatures with the updated validation library.
+
+  </Step>
+</Steps>
+
+<Expandable title="Advanced Migration for v1.0 Users" default-open="false">
+
+If upgrading from beta, regenerate all customer tokens:
+
+```javascript
+const paperguide = new PaperguidePay({ apiKey: 'YOUR_API_KEY' });
+const newToken = await paperguide.tokens.create({ card: 'tok_visa' });
+```
+
+</Expandable>
+
+<Callout kind="tip">
+  Join our Discord for upgrade support or report issues at `https://github.com/paperguide-pay/docs/issues`.
+</Callout>

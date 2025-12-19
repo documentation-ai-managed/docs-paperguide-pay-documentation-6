@@ -1,0 +1,147 @@
+---
+title: Integrations and Extensions
+description: Learn how to connect Paperguide-pay with third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+Paperguide-pay supports seamless integrations with version control systems, automation tools, and third-party apps. You connect these services to automate documentation updates, sync content changes, and extend functionality. Start by generating API keys from your dashboard at `https://dashboard.example.com/settings/api`.
+
+<Callout kind="info">
+  Enable integrations in your project settings first. Visit `https://dashboard.example.com/projects/{project-id}/integrations`.
+</Callout>
+
+## Version Control Integration
+
+Connect Paperguide-pay to Git providers for automatic documentation syncing from repositories.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Authorize Paperguide-pay in your GitHub settings.
+
+    <Steps>
+      <Step title="Create Webhook" icon="settings">
+        In your repo, add a webhook URL: `https://api.example.com/v1/webhooks/github`.
+      </Step>
+      <Step title="Set Secret" icon="lock">
+        Use a shared secret like `your-webhook-secret`.
+      </Step>
+      <Step title="Test Payload">
+````json
+{
+  "action": "push",
+  "repository": {
+    "full_name": "your-org/docs-repo"
+  }
+}
+````
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="GitLab" icon="package">
+    Use GitLab's project webhooks with Paperguide-pay endpoint.
+  </Tab>
+</Tabs>
+
+## Webhook Setup for Automation
+
+Set up webhooks to trigger documentation builds on events like code pushes or PR merges.
+
+<Steps>
+  <Step title="Generate Webhook URL" icon="link">
+    Copy your unique URL from dashboard: `https://api.example.com/v1/webhooks/{project-id}`.
+  </Step>
+  <Step title="Configure Provider">
+    Add the URL to your CI/CD tool or Git provider.
+  </Step>
+  <Step title="Verify Events">
+    Select events: `push`, `pull_request`, `deployment`.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="cURL,JavaScript">
+```bash
+curl -X POST https://api.example.com/v1/webhooks/{project-id} \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "event": "push",
+    "ref": "main"
+  }'
+```
+
+```javascript
+const response = await fetch('https://api.example.com/v1/webhooks/{project-id}', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    event: 'push',
+    ref: 'main'
+  })
+});
+```
+</CodeGroup>
+
+## API Access for Custom Integrations
+
+Access Paperguide-pay's REST API for programmatic control.
+
+<ParamField path="project-id" param-type="string" required="true">
+  Your project identifier from the dashboard.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+<ParamField query="branch" param-type="string">
+  Target branch for updates, defaults to `main`.
+</ParamField>
+
+Example endpoint: `GET https://api.example.com/v1/docs/{project-id}`.
+
+## Popular Third-Party Connections
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Notify team on doc updates.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Automate workflows with 5000+ apps.
+  </Card>
+  <Card title="Netlify" icon="cloud" href="https://netlify.com" target="_blank">
+    Deploy docs with CI/CD.
+  </Card>
+</Columns>
+
+## Export and Import Options
+
+<ExpandableGroup>
+  <Expandable title="Export to Markdown" default-open="true">
+    Export your entire docs site as Markdown files.
+
+    1. Go to `https://dashboard.example.com/projects/{project-id}/export`.
+    2. Select format: Markdown or PDF.
+    3. Download ZIP archive.
+
+    Supports folders and frontmatter preservation.
+  </Expandable>
+  <Expandable title="Import from Git">
+    Pull content directly from repositories.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Monitor integration logs at `https://dashboard.example.com/integrations/logs` for troubleshooting.
+</Callout>
+
+```mermaid
+graph LR
+    A[Git Push] --> B[Webhook]
+    B --> C[Paperguide-pay API]
+    C --> D[Build Docs]
+    D --> E[Deploy Site]
+```

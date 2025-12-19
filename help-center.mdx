@@ -1,0 +1,98 @@
+---
+title: Help Center
+description: Find answers to common questions, troubleshooting tips, and ways to get support for Paperguide-pay.
+---
+
+Need help with Paperguide-pay? Explore quick links to documentation, FAQs, troubleshooting, and support options below.
+
+<Columns cols={2}>
+  <Card title="Documentation" icon="book-open" href="/introduction" horizontal>
+    Access full guides and API references.
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart" horizontal>
+    Set up payments in minutes.
+  </Card>
+  <Card title="Changelog" icon="clock" href="/changelog" horizontal>
+    Review recent updates and fixes.
+  </Card>
+  <Card title="FAQs" icon="help-circle" href="#frequently-asked-questions" horizontal>
+    Answers to common questions.
+  </Card>
+  <Card title="Troubleshooting" icon="alert-triangle" href="#troubleshooting" horizontal>
+    Solve common issues quickly.
+  </Card>
+  <Card title="Contact Support" icon="message-circle" href="#contact-support" horizontal>
+    Get direct assistance.
+  </Card>
+</Columns>
+
+## Frequently Asked Questions
+
+<ExpandableGroup>
+  <Expandable title="How do I get started with Paperguide-pay?" default-open="false">
+    Sign up for a free account at `https://dashboard.example.com`. Generate your API keys from the developer settings page. Follow the quickstart guide to integrate payments into your application. Test transactions in sandbox mode before going live.
+  </Expandable>
+
+  <Expandable title="What payment methods does Paperguide-pay support?" default-open="false">
+    Paperguide-pay supports major credit cards (Visa, Mastercard, Amex), digital wallets like Apple Pay and Google Pay, and bank transfers via ACH/SEPA. Review the full list in your dashboard under payment settings. Add custom methods through the API if needed.
+  </Expandable>
+
+  <Expandable title="How do I handle webhooks for payment events?" default-open="false">
+    Configure webhook endpoints in your dashboard at `https://dashboard.example.com/webhooks`. Paperguide-pay sends events like `payment.succeeded` and `payment.failed` to `https://your-webhook-url.com/webhook`. Validate signatures using your webhook secret to ensure security.
+  </Expandable>
+
+  <Expandable title="Can I issue refunds or void transactions?" default-open="false">
+    Use the API to refund payments via the `/refunds` endpoint or void authorizations within the capture window. Access these actions from the dashboard transactions page. Partial refunds are supported for split payments.
+  </Expandable>
+
+  <Expandable title="What are the pricing and fees for Paperguide-pay?" default-open="false">
+    Paperguide-pay charges 2.9% + $0.30 per successful transaction. Volume discounts apply for high-traffic merchants. No setup or monthly fees. Check your dashboard for custom pricing tiers and invoice history.
+  </Expandable>
+
+  <Expandable title="How do I submit feedback or feature requests?" default-open="false">
+    Use the feedback form in your dashboard or email `feedback@example.com`. Include details like your account ID and use case. The team reviews submissions weekly and prioritizes based on impact.
+  </Expandable>
+</ExpandableGroup>
+
+## Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="Payment Declined Errors" default-open="false">
+    Common causes include insufficient funds, expired cards, or risk flags. Advise customers to use another card or contact their bank. Check decline codes in the API response (e.g., `card_declined`) and dashboard logs. Enable 3D Secure for high-risk transactions to reduce declines.
+  </Expandable>
+
+  <Expandable title="Webhook Delivery Failures" default-open="false">
+    Verify your endpoint responds with HTTP 200 within 10 seconds. Check firewall rules and SSL certificates. Paperguide-pay retries failed deliveries up to 3 times. View delivery attempts and resend manually from the dashboard webhooks page.
+  </Expandable>
+
+  <Expandable title="Integration Timeout Issues" default-open="false">
+    Ensure your server handles concurrent requests efficiently. Set timeouts to at least 30 seconds for `/charges` calls. Monitor API rate limits (1000 RPM) and implement exponential backoff. Test under load using the sandbox environment.
+  </Expandable>
+
+  <Expandable title="Authentication Failures" default-open="false">
+    Confirm your `Authorization` header uses `Bearer YOUR_API_KEY`. Regenerate keys if compromised. Use live keys for production and sandbox keys for testing. Dashboard shows last login and suspicious activity alerts.
+  </Expandable>
+
+  <Expandable title="Missing Transaction Data" default-open="false">
+    Include all required fields like `amount` and `currency` in requests. Use idempotency keys to prevent duplicates. Query the `/charges` endpoint with `created_after` filters to retrieve historical data. Export CSVs from dashboard for analysis.
+  </Expandable>
+
+  <Expandable title="Dashboard Access Problems" default-open="false">
+    Clear browser cache or try incognito mode. Reset password via `https://auth.example.com/recover`. Contact support if two-factor authentication issues persist. Check email for verification links.
+  </Expandable>
+</ExpandableGroup>
+
+## Contact Support
+
+<Columns cols={2}>
+  <Card title="Email Support" icon="mail" href="mailto:support@example.com">
+    Reach our team at `support@example.com` for technical issues or billing questions. Expect a response within 24 hours.
+  </Card>
+  <Card title="Community Forum" icon="users" href="https://community.example.com" target="_blank">
+    Join discussions, ask questions, and share solutions on our forum.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Support available Monday-Friday, 9 AM - 6 PM UTC. Emergency issues? Use the in-dashboard chat for 24/7 priority response.
+</Callout>

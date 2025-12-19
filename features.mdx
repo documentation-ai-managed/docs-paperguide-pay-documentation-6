@@ -1,0 +1,147 @@
+---
+title: Core Features
+description: Explore the main capabilities of Paperguide-pay, from document organization to collaboration tools.
+---
+
+## Overview
+
+Paperguide-pay provides powerful tools to manage your documentation effectively. You organize content into structured hierarchies, search quickly, track versions, collaborate seamlessly, and customize your spaces.
+
+<Columns cols={3}>
+  <Card title="Document Structuring" icon="layers" href="#document-structuring">
+    Build nested hierarchies for clear navigation.
+  </Card>
+  <Card title="Search & Filtering" icon="search" href="#search-filtering">
+    Find content instantly with advanced options.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and revert with ease.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share and co-edit documents securely.
+  </Card>
+  <Card title="Customization" icon="settings" href="#customization">
+    Tailor spaces to your team's needs.
+  </Card>
+</Columns>
+
+## Document Structuring and Hierarchies
+
+Create intuitive document structures using folders and pages. You nest pages deeply to reflect your project's organization.
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Projects]
+    B --> C[Project 1]
+    C --> D[Docs]
+    C --> E[API Reference]
+    B --> F[Project 2]
+    F --> G[Setup Guide]
+```
+
+<Steps>
+  <Step title="Create Folders" icon="folder">
+    Navigate to your workspace and select `New Folder`.
+
+    ```
+
+    bash
+    mkdir docs/api
+    ```
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Inside folders, create pages with rich content.
+  </Step>
+  <Step title="Set Permissions" icon="lock">
+    Control access at folder or page level.
+  </Step>
+</Steps>
+
+## Search and Filtering
+
+Locate documents quickly with robust search tools.
+
+<Tabs>
+  <Tab title="Basic Search" icon="search">
+    Enter keywords to find matching pages.
+
+    <Callout kind="tip">
+      Use quotes for exact phrases: `"API endpoint"`.
+    </Callout>
+  </Tab>
+  <Tab title="Advanced Filtering" icon="filter">
+    Filter by tags, authors, or dates.
+
+    ```
+    Filter options:
+    - Tags: `api`, `setup`
+    - Date: `>2024-01-01`
+    ```
+  </Tab>
+</Tabs>
+
+## Version Control for Docs
+
+Maintain history for every document. Integrate with Git or use built-in versioning.
+
+<CodeGroup tabs="Git Integration,Built-in">
+  ```yaml
+  # .paperguidepay.yml
+  versionControl:
+    provider: git
+    repo: https://github.com/yourteam/docs.git
+    branch: main
+  ```
+  ```javascript
+  // API to fetch versions
+  const versions = await fetch('https://api.example.com/docs/{docId}/versions');
+  ```
+</CodeGroup>
+
+Revert changes via the UI or API.
+
+<Callout kind="info">
+  Enable versioning in workspace settings to auto-save snapshots.
+</Callout>
+
+## Collaboration and Sharing Features
+
+Invite team members and share links securely.
+
+<Steps>
+  <Step title="Invite Users" icon="user-plus">
+    Add emails or use SSO integration.
+  </Step>
+  <Step title="Set Roles" icon="shield">
+    Assign viewer, editor, or admin permissions.
+  </Step>
+  <Step title="Share Links" icon="share-2">
+    Generate public or password-protected links.
+  </Step>
+</Steps>
+
+Real-time editing shows changes live.
+
+## Customization of Documentation Spaces
+
+Tailor your workspace appearance and behavior.
+
+<ExpandableGroup>
+  <Expandable title="Themes & Branding" default-open="true">
+    Upload logos and set colors like `#3B82F6`.
+
+    ```
+    Custom CSS:
+    :root {
+      --brand-color: #3B82F6;
+    }
+    ```
+  </Expandable>
+  <Expandable title="Workflow Automation">
+    Set up webhooks for deployments.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Explore [Quickstart](/quickstart) to set up your first space.
+</Callout>
